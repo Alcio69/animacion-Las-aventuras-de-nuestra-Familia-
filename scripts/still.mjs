@@ -10,7 +10,7 @@ const [id = 'personajes', frames = '0', outDir = 'out/stills'] = process.argv.sl
 mkdirSync(outDir, { recursive: true });
 const browserExecutable = (() => {
   try {
-    const dir = readdirSync('/opt/pw-browsers').find((d) => d.startsWith('chromium_headless_shell'));
+    const dir = readdirSync('/opt/pw-browsers').find((d) => d.startsWith('chromium_headless_shell-'));
     if (!dir) return null;
     // Playwright moved the binary between versions: chrome-linux/headless_shell → chrome-headless-shell-linux64/chrome-headless-shell
     return [`chrome-linux/headless_shell`, `chrome-headless-shell-linux64/chrome-headless-shell`].map((f) => `/opt/pw-browsers/${dir}/${f}`).find((f) => existsSync(f)) ?? null;

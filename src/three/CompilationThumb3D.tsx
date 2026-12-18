@@ -14,6 +14,9 @@ import { Set3D } from './Sets3D';
  * Compilation thumbnail (1280x720): the whole family close up and cheering (parents behind, kids in front),
  * huge text on the right and a duration pill — long videos sell "lots of episodes" at a glance.
  */
+// same order as the costume codes in characters/types.ts
+const COSTUMES = ['ghost', 'witch', 'pumpkin', 'santa', 'blanket', 'sweater'];
+
 export const CompilationThumb3D: React.FC<{ comp: Compilation }> = ({ comp }) => {
   ensureFonts();
   const ids: CharId[] = ['papa', 'mama', 'hijo', 'hija'];
@@ -28,6 +31,8 @@ export const CompilationThumb3D: React.FC<{ comp: Compilation }> = ({ comp }) =>
     p.armR = { up: 150, bend: 15 };
     if (id === 'mama') p.armL = { up: 60, bend: 40 };
     if (id === 'hija') p.lift = 18;
+    const costume = comp.costumes?.[id];
+    if (costume) p.costume = COSTUMES.indexOf(costume) + 1;
     return p;
   });
   const rows = comp.text.split('\n');
