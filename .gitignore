@@ -5,3 +5,6 @@ out
 next-env.d.ts
 .vercel
 /tmp
+
+# Long marathons are too big for git (GitHub rejects files > 100 MB); deliver them separately
+public/compilados/maraton-*.mp4
