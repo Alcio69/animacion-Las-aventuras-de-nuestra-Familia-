@@ -8,3 +8,5 @@ next-env.d.ts
 
 # Long marathons are too big for git (GitHub rejects files > 100 MB); deliver them separately
 public/compilados/maraton-*.mp4
+# x265 two-pass stats files
+x265_2pass.log*
